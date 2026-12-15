@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GENTLEMAN">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>GENTLEMAN · Kişisel Stil Asistanı</title>
+<style>
+:root{--navy:#101b2b;--navy2:#1b2b40;--gold:#c7a878;--cream:#f5f2eb;--ink:#172235;--muted:#788293;--line:#e7e3da;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{background:var(--navy);color:white;padding:calc(env(safe-area-inset-top) + 18px) 20px 22px}
+.brand{font-family:Georgia,serif;letter-spacing:2px;font-size:25px;color:#e5d3b1}.sub{font-size:10px;letter-spacing:2px;color:#b9c1cc;margin-top:4px}
+main{max-width:760px;margin:auto;padding:18px}.hero{background:linear-gradient(135deg,#18283c,#34445a);color:white;border-radius:20px;padding:20px;margin-bottom:18px}.hero h1{font:26px Georgia,serif;margin:4px 0 8px}.hero p{color:#d4d9df;line-height:1.5;margin:0}
+h2{font:22px Georgia,serif;margin:10px 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;border:0;background:none;color:#778091;font-size:11px;padding:6px 2px}.tabs button span{display:block;font-size:20px;margin-bottom:3px}.tabs button.active{color:var(--navy);font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 4px 16px #17223508}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px;color:#596477}
+input,select,textarea{width:100%;border:1px solid #dedbd3;border-radius:11px;padding:12px;background:#fff;font:inherit;color:var(--ink);min-height:44px}
+button.primary{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:650;width:100%;margin-top:12px}
+button.secondary{background:#f1eee7;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}
+button.danger{background:#fff1ef;color:#a33b31;border:1px solid #f0d0cc;border-radius:10px;padding:9px 11px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.clothes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.item img{width:100%;height:145px;object-fit:cover;background:#eee}.item .info{padding:10px}.item strong{display:block;font-size:14px}.item small{color:var(--muted)}
+.pill{display:inline-block;background:#f1eee7;border-radius:99px;padding:5px 9px;font-size:11px;margin:3px 3px 0 0}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.outfitpiece{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.outfitpiece:last-child{border:0}.swatch{width:12px;height:36px;border-radius:8px;background:#bbb}
+.notice{background:#fff8e9;border:1px solid #ead9b8;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#67563a}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center}.topline button{width:auto;margin:0}
+@media(min-width:600px){.clothes{grid-template-columns:repeat(3,minmax(0,1fr))}.item img{height:180px}}
+</style>
+</head>
+<body>
+<header><div class="brand">GENTLEMAN.</div><div class="sub">PERSONAL STYLE ASSISTANT</div></header>
+<main>
+<section id="home" class="page">
+ <div class="hero"><div class="sub">KİŞİSEL ERKEK STİLİ</div><h1>İyi giyinmek, doğru seçimlerle başlar.</h1><p>Gardırobunu oluştur. Kendi parçalarınla kombin yap. Tarzını her gün geliştir.</p></div>
+ <div class="card"><div class="topline"><h2>Gardırobun</h2><strong id="count">0 parça</strong></div><p class="muted">Eklediğin kıyafetler bu cihazda saklanır. Kombin önerileri önce senin parçalarını kullanır.</p><button class="primary" onclick="showPage('wardrobe')">Gardıroba kıyafet ekle</button></div>
+ <div class="card"><h2>Hızlı kombin</h2><label>Giyim tarzı</label><select id="quickStyle"><option>Klasik şık</option><option>Old Money</option><option>Smart Casual</option><option>Business Casual</option><option>Sportif şık</option></select><label>Ortam</label><select id="quickOccasion"><option>Günlük</option><option>İş</option><option>Davet</option><option>Akşam</option></select><button class="primary" onclick="makeOutfit()">Gardırobumdan kombin oluştur</button></div>
+ <div id="homeOutfit"></div>
+ <div class="notice">İpucu: Kıyafet fotoğraflarını ekledikçe gardırobun daha kullanışlı hale gelir. Renk ve kategori bilgilerini doğru girmen kombin kalitesini artırır.</div>
+</section>
+<section id="wardrobe" class="page hidden">
+ <div class="topline"><h2>Gardırobum</h2><button class="secondary" onclick="document.getElementById('addForm').scrollIntoView({behavior:'smooth'})">＋ Ekle</button></div>
+ <div class="card" id="addForm">
+ <h2>Yeni kıyafet</h2>
+ <label>Kıyafet adı *</label><input id="name" placeholder="Örn. Lacivert slim kumaş pantolon">
+ <div class="row"><div><label>Kategori *</label><select id="category"><option value="Üst">Üst giyim</option><option value="Alt">Alt giyim</option><option value="Ayakkabı">Ayakkabı</option><option value="Dış giyim">Dış giyim</option><option value="Aksesuar">Aksesuar</option></select></div><div><label>Renk</label><input id="color" placeholder="Lacivert"></div></div>
+ <div class="row"><div><label>Marka</label><input id="brand" placeholder="Marka (isteğe bağlı)"></div><div><label>Mevsim</label><select id="season"><option>Hepsi</option><option>İlkbahar</option><option>Yaz</option><option>Sonbahar</option><option>Kış</option></select></div></div>
+ <label>Fotoğraf</label><input id="photo" type="file" accept="image/*">
+ <label>Not</label><textarea id="notes" rows="2" placeholder="Kalıp, kumaş, kullanım notu..."></textarea>
+ <button class="primary" onclick="addClothing()">Gardıroba kaydet</button>
+ </div>
+ <div class="topline"><h2>Kayıtlı parçalar</h2><span class="muted" id="wardrobeCount"></span></div>
+ <div id="clothingList" class="clothes"></div>
+</section>
+<section id="looks" class="page hidden">
+ <h2>Kombin stüdyosu</h2><p class="muted">Kendi gardırobundaki parçalardan kombin üretir. Eksik kategori varsa bildirir.</p>
+ <div class="card"><label>Tarz</label><select id="styleSelect"><option>Klasik şık</option><option>Old Money</option><option>Smart Casual</option><option>Business Casual</option><option>Sportif şık</option></select><label>Ortam</label><select id="occasionSelect"><option>Günlük</option><option>İş</option><option>Davet</option><option>Akşam</option></select><button class="primary" onclick="makeOutfit('studioOutfit')">Bana kombin yap</button></div>
+ <div id="studioOutfit"></div>
+</section>
+<section id="advisor" class="page hidden">
+ <h2>Stil danışmanı</h2><p class="muted">Kısa stil rehberleri ve gardırobuna dayalı öneriler.</p>
+ <div class="card"><h3>Temel renk eşleşmeleri</h3><p><span class="pill">Lacivert + beyaz + kahverengi</span><span class="pill">Antrasit + ekru + siyah</span><span class="pill">Bej + beyaz + taba</span><span class="pill">Zeytin + krem + kahverengi</span></p></div>
+ <div class="card"><h3>Stil prensibi</h3><p class="muted">Önce kalıp ve beden uyumuna, sonra kumaş kalitesine, en son trende odaklan. Ayakkabı ve kemer tonlarını mümkün olduğunca yakın tut. Bir kombinde üç ana renkle sınırlı kalmak güvenli bir başlangıçtır.</p></div>
+ <div class="card"><h3>Gardırobuna göre eksikler</h3><div id="gaps" class="muted"></div></div>
+</section>
+<section id="settings" class="page hidden">
+ <h2>Veriler ve ayarlar</h2><div class="card"><h3>Yedekleme</h3><p class="muted">Kıyafetlerini ve kayıtlarını JSON dosyası olarak dışa aktarabilir, daha sonra geri yükleyebilirsin.</p><button class="primary" onclick="backup()">Yedeği indir</button><label>Yedek dosyasını geri yükle</label><input type="file" id="restoreFile" accept="application/json"><button class="secondary" style="width:100%;margin-top:8px" onclick="restoreBackup()">Yedeği geri yükle</button></div>
+ <div class="notice">Veriler şu an bu iPhone'daki tarayıcı depolamasında tutulur. Safari geçmişini ve web sitesi verilerini temizlemek uygulama verilerini silebilir. Düzenli yedek al. Cihazlar arası otomatik eşitleme için ayrıca güvenli bulut hesabı kurulmalıdır.</div>
+ <div class="card"><h3>Uygulama güncellemeleri</h3><p class="muted">Uygulama internete bağlandığında yeni sürüm kontrolü yapar. Güncelleme sonrası uygulamayı kapatıp yeniden aç.</p><button class="secondary" style="width:100%" onclick="location.reload()">Şimdi kontrol et</button></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Ana sayfa</button>
+<button data-page="wardrobe" onclick="showPage('wardrobe')"><span>▤</span>Gardırop</button>
+<button data-page="looks" onclick="showPage('looks')"><span>✧</span>Kombin</button>
+<button data-page="advisor" onclick="showPage('advisor')"><span>♧</span>Danışman</button>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Ayarlar</button>
+</nav>
+<script>
+const DB_NAME='gentleman-wardrobe', STORE='clothes'; let db, clothes=[];
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function allClothes(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function saveItem(item){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).add(item);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function deleteItem(id){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(id);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+async function refresh(){clothes=await allClothes();document.getElementById('count').textContent=clothes.length+' parça';document.getElementById('wardrobeCount').textContent=clothes.length+' kayıt';renderClothes();renderGaps()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='wardrobe')renderClothes();if(p==='advisor')renderGaps();window.scrollTo(0,0)}
+async function addClothing(){const name=document.getElementById('name').value.trim();if(!name){alert('Lütfen kıyafet adını gir.');return}const file=document.getElementById('photo').files[0];let image=null;if(file){if(file.size>8*1024*1024){alert('Fotoğraf 8 MB altında olmalı.');return}image=await file.arrayBuffer()}await saveItem({name,category:document.getElementById('category').value,color:document.getElementById('color').value.trim(),brand:document.getElementById('brand').value.trim(),season:document.getElementById('season').value,notes:document.getElementById('notes').value.trim(),image:image?new Blob([image],{type:file.type}):null,createdAt:new Date().toISOString()});['name','color','brand','notes','photo'].forEach(id=>document.getElementById(id).value='');await refresh();alert('Kıyafet gardırobuna kaydedildi.');}
+function renderClothes(){const root=document.getElementById('clothingList');if(!clothes.length){root.innerHTML='<div class="empty">Henüz kıyafet eklemedin.<br>İlk parçanı yukarıdan kaydet.</div>';return}root.innerHTML=clothes.map(c=>`<article class="item">${c.image?`<img src="${URL.createObjectURL(c.image)}" alt="">`:`<div style="height:145px;display:grid;place-items:center;background:#f1eee7;font-size:40px">♧</div>`}<div class="info"><strong>${esc(c.name)}</strong><small>${esc(c.category)} · ${esc(c.color||'Renk belirtilmedi')}</small><br><small>${esc(c.brand||'Marka yok')}</small><div><button class="danger" style="margin-top:9px" onclick="removeClothing(${c.id})">Sil</button></div></div></article>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function removeClothing(id){if(confirm('Bu kıyafeti gardıroptan silmek istiyor musun?')){await deleteItem(id);await refresh()}}
+function pick(cat,style){let arr=clothes.filter(c=>c.category===cat);if(!arr.length)return null;const prefs={'Klasik şık':['lacivert','beyaz','siyah','gri','kahverengi'],'Old Money':['bej','ekru','krem','kahverengi','lacivert'],'Smart Casual':['gri','lacivert','beyaz','bej'],'Business Casual':['füme','gri','beyaz','lacivert','siyah'],'Sportif şık':['siyah','beyaz','gri','bej']};const p=prefs[style]||[];arr.sort((a,b)=>score(b,p)-score(a,p));return arr[0]}
+function score(c,p){const s=(c.color||'').toLocaleLowerCase('tr');return p.findIndex(x=>s.includes(x))<0?0:10-p.findIndex(x=>s.includes(x))}
+function makeOutfit(target='homeOutfit'){const style=(target==='homeOutfit'?document.getElementById('quickStyle'):document.getElementById('styleSelect')).value;const cats=['Üst','Alt','Ayakkabı'];const picked=cats.map(c=>pick(c,style)).filter(Boolean);const missing=cats.filter(c=>!pick(c,style));const extras=['Dış giyim','Aksesuar'].map(c=>pick(c,style)).filter(Boolean);const all=[...picked,...extras];const labels={'Üst':'Üst giyim','Alt':'Alt giyim','Ayakkabı':'Ayakkabı','Dış giyim':'Dış giyim','Aksesuar':'Aksesuar'};let html=`<div class="card"><h2>${esc(style)} kombin önerisi</h2><p class="muted">Bu öneri kayıtlı gardırobundaki parçalardan oluşturuldu.</p>`;if(!all.length)html+='<p class="muted">Henüz kombin oluşturmak için yeterli kıyafet yok. En az bir üst, bir alt ve bir ayakkabı ekle.</p>';else html+=all.map(c=>`<div class="outfitpiece"><div class="swatch"></div><div><strong>${esc(labels[c.category]||c.category)}: ${esc(c.name)}</strong><div class="muted">${esc(c.color||'Renk belirtilmedi')} ${c.brand?'· '+esc(c.brand):''}</div></div></div>`).join('');if(missing.length)html+=`<p class="notice">Gardırobunda henüz şu kategori eksik: ${missing.map(x=>labels[x]).join(', ')}. Bu parçaları eklediğinde kombinlerin tamamlanır.</p>`;html+='<p class="muted">Not: İlk sürüm kategori ve renk bilgilerine göre basit eşleştirme yapar; moda görsel analizi ve yapay zekâ destekli stil değerlendirmesi sonraki sürümde eklenebilir.</p></div>';document.getElementById(target).innerHTML=html}
+function renderGaps(){const cats=['Üst','Alt','Ayakkabı','Dış giyim','Aksesuar'];const missing=cats.filter(c=>!clothes.some(x=>x.category===c));document.getElementById('gaps').textContent=missing.length?'Geliştirebileceğin kategoriler: '+missing.join(', '):'Temel kategorilerin dolu görünüyor. Şimdi renk ve mevsim çeşitliliğini artırabilirsin.'}
+async function backup(){const data=clothes.map(c=>({...c,image:null}));const payload={app:'GENTLEMAN',version:1,exportedAt:new Date().toISOString(),clothes:data};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});download(blob,'gentleman-yedek.json')}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function restoreBackup(){const f=document.getElementById('restoreFile').files[0];if(!f){alert('Önce yedek dosyası seç.');return}try{const data=JSON.parse(await f.text());if(!Array.isArray(data.clothes))throw Error();const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);store.clear();data.clothes.forEach(c=>{delete c.id;c.image=null;store.add(c)});tx.oncomplete=async()=>{await refresh();alert('Yedek geri yüklendi. Fotoğraflar JSON yedeğine dahil edilmez.')};}catch(e){alert('Yedek dosyası okunamadı.')}} 
+(async()=>{db=await openDB();await refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});})();
+</script>
+</body></html>
